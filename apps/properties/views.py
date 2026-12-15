@@ -17,7 +17,7 @@ class PropertyListCreateView(generics.ListCreateAPIView):
     ordering_fields = ["id", "name", "created_at"]
 
     def get_queryset(self):
-        return Property.objects.annotate(units_count=Count("units"))
+        return Property.objects.annotate(units_count=Count("units")).order_by("id")
 
     def perform_create(self, serializer):
         instance = serializer.save(created_by=self.request.user)
