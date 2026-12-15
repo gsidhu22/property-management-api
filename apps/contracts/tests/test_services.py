@@ -165,3 +165,13 @@ class TestUnitStatus:
         contract.unit.refresh_from_db()
         assert contract.unit.status == Unit.Status.OCCUPIED
         assert "Updated 1 unit(s)." in out.getvalue()
+
+
+@pytest.mark.django_db
+def test_seed_demo_is_idempotent():
+    call_command("seed_demo", stdout=StringIO())
+    call_command("seed_demo", stdout=StringIO())
+
+    assert Contract.objects.count() == 4
+    assert Contract.objects.active().count() == 2
+    assert Unit.objects.filter(status=Unit.Status.OCCUPIED).count() == 2
