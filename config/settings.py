@@ -19,7 +19,9 @@ env = environ.Env(
 )
 environ.Env.read_env(BASE_DIR / ".env")
 
-SECRET_KEY = env("SECRET_KEY", default="django-insecure-dev-only-secret-key-change-me-in-production")
+SECRET_KEY = env(
+    "SECRET_KEY", default="django-insecure-dev-only-secret-key-change-me-in-production"
+)
 DEBUG = env("DEBUG")
 ALLOWED_HOSTS = env("ALLOWED_HOSTS")
 
