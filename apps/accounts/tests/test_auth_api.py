@@ -49,7 +49,9 @@ class TestRegister:
         UserFactory(email="taken@example.com")
 
         response = api_client.post(
-            REGISTER_URL, {"email": "TAKEN@example.com", "password": DEFAULT_PASSWORD}, format="json"
+            REGISTER_URL,
+            {"email": "TAKEN@example.com", "password": DEFAULT_PASSWORD},
+            format="json",
         )
 
         assert response.status_code == 400
