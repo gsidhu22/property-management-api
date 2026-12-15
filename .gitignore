@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Env / local
+.env
+db.sqlite3
+staticfiles/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Assignment brief (not part of the submission)
+*.pdf
