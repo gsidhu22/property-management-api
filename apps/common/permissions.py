@@ -1,0 +1,15 @@
+from rest_framework.permissions import BasePermission
+
+
+class IsStaffUser(BasePermission):
+    """Allow access only to authenticated, active staff users.
+
+    The system is staff-only: every API consumer is an employee managing
+    properties, never a tenant.
+    """
+
+    message = "Only staff users can access this resource."
+
+    def has_permission(self, request, view):
+        user = request.user
+        return bool(user and user.is_authenticated and user.is_active and user.is_staff)
